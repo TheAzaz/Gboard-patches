@@ -93,6 +93,10 @@ public final class GboardPatchesFeatureAvailability {
             "dev.jason.gboardpatches.feature.app_language";
     public static final String FEATURE_APP_SUGGESTIONS =
             "dev.jason.gboardpatches.feature.app_suggestions";
+    public static final String FEATURE_SUGGESTION_SLOTS =
+            "dev.jason.gboardpatches.feature.suggestion_slots";
+    public static final String FEATURE_SPACE_SWIPE_LANGUAGE =
+            "dev.jason.gboardpatches.feature.space_swipe_language";
     public static final String FEATURE_SECOND_TOOLBAR =
             "dev.jason.gboardpatches.feature.second_toolbar";
     public static final String FEATURE_HIDE_LONG_PRESS_ACCENTS =

@@ -80,7 +80,6 @@ import dev.jason.gboardpatches.patches.gboard.features.frostedglass.gboardFroste
 import dev.jason.gboardpatches.patches.gboard.features.frostedglass.gboardFrostedGlassLifecyclePatch
 import dev.jason.gboardpatches.patches.gboard.features.settingshomepage.gboardSettingsHomepageBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.settingshomepage.gboardSettingsHomepageFeatureMarkerPatch
-import dev.jason.gboardpatches.patches.gboard.features.signaturebypass.gboardSignatureBypassBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.splitkeyboard.gboardSplitKeyboardFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.splitkeyboard.gboardSplitKeyboardAccessPointPatch
 import dev.jason.gboardpatches.patches.gboard.features.splitkeyboard.gboardSplitKeyboardModePatch
@@ -96,6 +95,10 @@ import dev.jason.gboardpatches.patches.gboard.features.vietnamesetone.gboardViet
 import dev.jason.gboardpatches.patches.gboard.features.applanguage.gboardAppLanguageFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.appsuggestions.gboardAppSuggestionsBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.appsuggestions.gboardAppSuggestionsFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.spaceswipe.gboardSpaceSwipeLanguageBytecodePatch
+import dev.jason.gboardpatches.patches.gboard.features.spaceswipe.gboardSpaceSwipeLanguageFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.suggestionslots.gboardSuggestionSlotsBytecodePatch
+import dev.jason.gboardpatches.patches.gboard.features.suggestionslots.gboardSuggestionSlotsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.vietnamesetone.gboardVietnameseToneFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.swipedismiss.gboardSwipeDismissBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.swipedismiss.gboardSwipeDismissFeatureMarkerPatch
@@ -428,6 +431,40 @@ val gboardAppSuggestionsPatch = gboardPublicResourcePatch(
         gboardPatchesSettingsPatch,
         gboardAppSuggestionsFeatureMarkerPatch,
         gboardAppSuggestionsBytecodePatch,
+    )
+}
+
+@Suppress("unused")
+val gboardSuggestionSlotsPatch = gboardPublicResourcePatch(
+    featureId = "suggestion_slots",
+    name = "Suggestion Strip Slots",
+    description = "讓鍵盤上方的建議列可顯示 5 個字詞，而不是 3 個（預設仍為 3）。\n" +
+        "Lets the suggestion strip above the keys show 5 words instead of 3 (3 by default).",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardSuggestionSlotsFeatureMarkerPatch,
+        gboardSuggestionSlotsBytecodePatch,
+    )
+}
+
+@Suppress("unused")
+val gboardSpaceSwipeLanguagePatch = gboardPublicResourcePatch(
+    featureId = "space_swipe_language",
+    name = "Swipe Space to Switch Language",
+    description = "在空白鍵上左右滑動切換鍵盤語言，而不是移動游標。\n" +
+        "Swipe left or right on the space bar to switch keyboard language instead of moving the cursor.",
+    default = false,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardSpaceSwipeLanguageFeatureMarkerPatch,
+        gboardSpaceSwipeLanguageBytecodePatch,
     )
 }
 
@@ -1013,10 +1050,6 @@ val gboardSignatureBypassPatch = gboardPublicResourcePatch(
     default = true
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
-
-    dependsOn(
-        gboardSignatureBypassBytecodePatch
-    )
 }
 
 object GboardPublishedPatchCatalog {
@@ -1036,6 +1069,8 @@ object GboardPublishedPatchCatalog {
         gboardVietnameseToneStylePatch,
         gboardAppLanguagePatch,
         gboardAppSuggestionsPatch,
+        gboardSuggestionSlotsPatch,
+        gboardSpaceSwipeLanguagePatch,
         gboardAdvancedVoiceTypingPatch,
         gboardBluetoothMicrophonePatch,
         gboardCursorTrackpadPatch,

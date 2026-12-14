@@ -3,6 +3,8 @@ package dev.jason.gboardpatches.extension.keyboard;
 import android.content.Context;
 import dev.jason.gboardpatches.extension.applanguage.GboardAppLanguageSettingsFeature;
 import dev.jason.gboardpatches.extension.appsuggestions.GboardAppSuggestionsSettingsFeature;
+import dev.jason.gboardpatches.extension.spaceswipe.GboardSpaceSwipeLanguageSettingsFeature;
+import dev.jason.gboardpatches.extension.suggestionslots.GboardSuggestionSlotsSettingsFeature;
 import dev.jason.gboardpatches.extension.keypresshaptics.GboardKeypressHapticsSettingsFeature;
 
 import java.util.Arrays;
@@ -58,7 +60,9 @@ public final class GboardKeyboardToolsSettingsGroupFeature
                         new GboardTextExpanderSettingsFeature(context),
                         new GboardVietnameseToneSettingsFeature(context),
                         new GboardAppLanguageSettingsFeature(context),
-                        new GboardAppSuggestionsSettingsFeature(context)));
+                        new GboardAppSuggestionsSettingsFeature(context),
+                        new GboardSuggestionSlotsSettingsFeature(context),
+                        new GboardSpaceSwipeLanguageSettingsFeature(context)));
     }
 
     @Override

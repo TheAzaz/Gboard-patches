@@ -125,7 +125,8 @@ public final class GboardAppLanguageRuntime {
         }
     }
 
-    private static InputMethodInfo self(InputMethodService ime, InputMethodManager manager) {
+    /** This keyboard's entry among the enabled input methods, or null. */
+    public static InputMethodInfo self(InputMethodService ime, InputMethodManager manager) {
         for (InputMethodInfo info : manager.getEnabledInputMethodList()) {
             if (ime.getPackageName().equals(info.getPackageName())) return info;
         }

@@ -11,6 +11,7 @@ import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 import java.lang.reflect.Field;
+import java.net.InetAddress;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -202,6 +203,21 @@ public final class ClipboardSyncWebPortalSecurityTest {
         } finally {
             portal.stop();
         }
+    }
+
+    @Test
+    public void onlyThisPhoneAndPrivateNetworksMayConnect() throws Exception {
+        Assert.assertTrue(ClipboardSyncWebPortal.isLocalPeer(InetAddress.getByName("127.0.0.1")));
+        Assert.assertTrue(ClipboardSyncWebPortal.isLocalPeer(InetAddress.getByName("192.168.1.20")));
+        Assert.assertTrue(ClipboardSyncWebPortal.isLocalPeer(InetAddress.getByName("10.0.0.5")));
+        Assert.assertTrue(ClipboardSyncWebPortal.isLocalPeer(InetAddress.getByName("fe80::1")));
+        Assert.assertTrue(ClipboardSyncWebPortal.isLocalPeer(InetAddress.getByName("fd12::1")));
+        Assert.assertTrue(ClipboardSyncWebPortal.isLocalPeer(InetAddress.getByName("100.101.5.9")));
+        Assert.assertFalse(ClipboardSyncWebPortal.isLocalPeer(InetAddress.getByName("100.128.0.1")));
+        Assert.assertFalse(ClipboardSyncWebPortal.isLocalPeer(InetAddress.getByName("8.8.8.8")));
+        Assert.assertFalse(ClipboardSyncWebPortal.isLocalPeer(
+                InetAddress.getByName("2001:4860::8888")));
+        Assert.assertFalse(ClipboardSyncWebPortal.isLocalPeer(null));
     }
 
     private static String phoneClipboardRequest(String text, String token, String rawBody) {
