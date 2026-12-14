@@ -1,3 +1,23 @@
+## [5.0.3-dev.5](https://github.com/havaem/Gboard-patches/compare/v5.0.3-dev.4...v5.0.3-dev.5) (2026-12-14)
+
+### ✨ New Features
+
+* **Gboard / Frosted Glass:** the emoji, GIF and sticker pages get the Frosted Glass effect too. The bottom toolbar follows **Background transparency**; its tabs and the search box and back button in the top-left corner follow **Key transparency**, and the selected tab keeps the theme's accent color. (upstream)
+* **Gboard / Second Toolbar Row:** new **Auto-close after tap** hides the row after you tap one of its buttons. A **Pin second toolbar** button in **Edit toolbar buttons** switches this from the keyboard: a filled pin keeps the row open, an outlined pin hides it after a tap. (upstream)
+
+### 🐛 Bug Fixes
+
+* **Gboard / Clipboard:** a just-copied clip no longer stays in "Recent" after you pin it while "Pinned" stays empty. (upstream)
+
+### ✨ Tính năng mới
+
+* **Gboard / Kính mờ:** trang emoji, GIF và sticker cũng có hiệu ứng Kính mờ. Thanh công cụ dưới cùng theo **Độ trong suốt nền**; các tab trên đó cùng ô tìm kiếm và nút quay lại ở góc trên bên trái theo **Độ trong suốt phím**, tab đang chọn giữ màu nhấn của giao diện. (upstream)
+* **Gboard / Hàng công cụ thứ hai:** thêm **Tự đóng sau khi chạm**, ẩn hàng sau khi bạn chạm một nút trong hàng. Nút **Ghim hàng công cụ thứ hai** trong **Sửa nút thanh công cụ** đổi chế độ này ngay trên bàn phím: ghim đặc giữ hàng mở, ghim rỗng ẩn hàng sau khi chạm. (upstream)
+
+### 🐛 Sửa lỗi
+
+* **Gboard / Bộ nhớ đệm:** mục vừa sao chép không còn nằm lại ở "Gần đây" sau khi ghim trong khi mục "Đã ghim" vẫn trống. (upstream)
+
 ## [5.0.3-dev.4](https://github.com/havaem/Gboard-patches/compare/v5.0.3-dev.3...v5.0.3-dev.4) (2026-12-11)
 
 ### 🐛 Bug Fixes
