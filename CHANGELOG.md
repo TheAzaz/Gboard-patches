@@ -1,3 +1,14 @@
+## [5.0.4-dev.3](https://github.com/havaem/Gboard-patches/compare/v5.0.4-dev.2...v5.0.4-dev.3) (2026-12-22)
+
+### ♻️ Improvements
+
+* **Gboard / Custom Stickers:** while selecting stickers, the actions stay above the grid and **Edit selected** is the bottom button. An empty pack hides options that need stickers, and deleting a pack closes its page.
+* **Gboard / Text Expander:** **Add shortcut** is now the bottom button. Deleting a shortcut asks first, and tapping outside the shortcut dialog no longer discards what you typed. **Export shortcuts** shows once you have a shortcut.
+* **Gboard / Per-App Language:** tapping an app asks before forgetting its language.
+* **Gboard / Per-App Suggestions Off:** the app list shows package names only when two apps share a name.
+* **Gboard / Suggestion Strip Slots:** a **Show 5 words** switch replaces the slider. Your current choice is kept.
+* **Gboard:** shorter text on these pages and in **Vietnamese Tone Style**, in English, Vietnamese and Traditional Chinese.
+
 ## [5.0.4-dev.2](https://github.com/havaem/Gboard-patches/compare/v5.0.4-dev.1...v5.0.4-dev.2) (2026-12-22)
 
 ### ♻️ Improvements
