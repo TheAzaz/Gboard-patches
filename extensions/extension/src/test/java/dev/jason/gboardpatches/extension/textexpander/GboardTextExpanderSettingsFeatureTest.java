@@ -9,6 +9,9 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Looper;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.EditText;
 
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -60,6 +63,33 @@ public final class GboardTextExpanderSettingsFeatureTest {
         press(ShadowAlertDialog.getLatestAlertDialog(), AlertDialog.BUTTON_POSITIVE);
         assertEquals(List.of(Map.of()), saved);
         assertFalse(editor.isShowing());
+    }
+
+    @Test public void newShortcutIsSavedForEveryApp() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        List<Map<String, String>> saved = new ArrayList<>();
+        GboardTextExpanderEditDialog.show(new GboardPatchesSettingsTestHost(activity),
+                Map.of(), Map.of("com.zing.zalo", "Zalo"), null, saved::add);
+        AlertDialog editor = ShadowAlertDialog.getLatestAlertDialog();
+        List<EditText> fields = new ArrayList<>();
+        collectFields(editor.getWindow().getDecorView(), fields);
+
+        press(editor, AlertDialog.BUTTON_POSITIVE);
+        assertTrue(editor.isShowing());
+        fields.get(0).setText(";a");
+        fields.get(1).setText("Hanoi");
+        press(editor, AlertDialog.BUTTON_POSITIVE);
+        assertEquals(List.of(Map.of(";a", "Hanoi")), saved);
+        assertFalse(editor.isShowing());
+    }
+
+    private static void collectFields(View view, List<EditText> fields) {
+        if (view instanceof EditText field) fields.add(field);
+        if (view instanceof ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++) {
+                collectFields(group.getChildAt(i), fields);
+            }
+        }
     }
 
     private static void press(AlertDialog dialog, int button) {
