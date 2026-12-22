@@ -59,7 +59,7 @@ public final class GboardCustomStickersSettingsFeature
             if (packs.isEmpty()) {
                 packRows.add(new GboardPatchesSettingsContract.InfoRow(
                         ui.text(R.string.gboard_patches_custom_stickers_empty, "No sticker packs yet"),
-                        ui.text(R.string.gboard_patches_custom_stickers_empty_summary, ""), true));
+                        "", true));
             } else {
                 List<String> summaries = new ArrayList<>();
                 for (GboardCustomStickersStore.Pack pack : packs) {
