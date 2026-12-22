@@ -59,7 +59,7 @@ public final class GboardCustomStickersSettingsFeature
             if (packs.isEmpty()) {
                 packRows.add(new GboardPatchesSettingsContract.InfoRow(
                         ui.text(R.string.gboard_patches_custom_stickers_empty, "No sticker packs yet"),
-                        ui.text(R.string.gboard_patches_custom_stickers_empty_summary, ""), true));
+                        "", true));
             } else {
                 List<String> summaries = new ArrayList<>();
                 for (GboardCustomStickersStore.Pack pack : packs) {
@@ -118,12 +118,6 @@ public final class GboardCustomStickersSettingsFeature
                                     throw new IllegalStateException("Unable to save stickers");
                                 }
                             }))));
-            sections.add(new GboardPatchesSettingsContract.Section(
-                    ui.text(R.string.gboard_patches_custom_stickers_usage_title, "How to use"),
-                    Collections.singletonList(new GboardPatchesSettingsContract.InfoRow(
-                            ui.text(R.string.gboard_patches_custom_stickers_usage_title, "How to use"),
-                            ui.text(R.string.gboard_patches_custom_stickers_usage_summary, ""),
-                            true))));
             return new GboardPatchesSettingsContract.Screen(
                     ui.entryTitle, ui.headerBadge, ui.entryTitle, entrySummary,
                     Collections.emptyList(), sections,

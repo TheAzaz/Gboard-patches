@@ -73,7 +73,7 @@ Features built in this fork on top of everything upstream ships.
 <details>
   <summary><code>Suggestion Strip Slots</code></summary>
 
-  Lets the suggestion strip above the keys show 5 words instead of Gboard's 3. It stays at 3 until you pick 5 under <b>Patches → Keyboard Tools &amp; Shortcuts → Suggestion Strip Slots</b>. The best match stays in the middle. A new count shows after the keyboard reloads, for example after switching apps.
+  Lets the suggestion strip above the keys show 5 words instead of Gboard's 3. Off by default: turn on <b>Show 5 words</b> under <b>Patches → Keyboard Tools &amp; Shortcuts → Suggestion Strip Slots</b>. It applies after the keyboard reloads.
 </details>
 
 <details>
