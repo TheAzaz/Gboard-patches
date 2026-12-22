@@ -1,3 +1,11 @@
+## [5.0.4-dev.1](https://github.com/havaem/Gboard-patches/compare/v5.0.3...v5.0.4-dev.1) (2026-12-22)
+
+### 🐛 Bug Fixes
+
+* **Gboard / Backup & Restore:** the clipboard suggestion shows above the keyboard again after importing **Gboard settings** from a Gboard personal data backup. (upstream)
+  * Exported Gboard settings no longer include the time of the last clipboard suggestion you tapped, so a backup can't hide clips you copy later.
+  * If clipboard suggestions are already missing, import a backup again with **Gboard settings** selected, then tap **Restart Gboard** on the result page. Older backups that still contain this time work too.
+
 ## [5.0.3](https://github.com/havaem/Gboard-patches/compare/v5.0.2...v5.0.3) (2026-12-14)
 
 ### ✨ New Features
