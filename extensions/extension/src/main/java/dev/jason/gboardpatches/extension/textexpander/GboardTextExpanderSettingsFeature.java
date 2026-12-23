@@ -70,7 +70,14 @@ public final class GboardTextExpanderSettingsFeature implements GboardPatchesSet
                             .commit()) {
                         throw new IllegalStateException("Unable to save text expander");
                     }
-                })
+                },
+                new GboardPatchesSettingsContract.PreviewSpec(
+                        getEntryTitle(), "",
+                        GboardPatchesSettingsContract.PreviewLayout.STACKED,
+                        new GboardPatchesSettingsContract.PreviewImage(
+                                "settings-previews/textexpander/shortcut_typed.png", ""),
+                        new GboardPatchesSettingsContract.PreviewImage(
+                                "settings-previews/textexpander/shortcut_expanded.png", "")))
                 .setMasterToggle(true);
         var suggestions = new GboardPatchesSettingsContract.ToggleRow(
                 text(R.string.gboard_patches_text_expander_suggestions_title),
@@ -81,7 +88,11 @@ public final class GboardTextExpanderSettingsFeature implements GboardPatchesSet
                             .putBoolean(GboardTextExpanderSettings.SUGGESTIONS, value).commit()) {
                         throw new IllegalStateException("Unable to save text expander");
                     }
-                });
+                },
+                new GboardPatchesSettingsContract.PreviewSpec(
+                        text(R.string.gboard_patches_text_expander_suggestions_title), "",
+                        new GboardPatchesSettingsContract.PreviewImage(
+                                "settings-previews/textexpander/shortcut_typed.png", "")));
         var personalDictionary = new GboardPatchesSettingsContract.ToggleRow(
                 text(R.string.gboard_patches_text_expander_personal_dictionary_title),
                 text(R.string.gboard_patches_text_expander_personal_dictionary_summary), writable,
@@ -103,7 +114,11 @@ public final class GboardTextExpanderSettingsFeature implements GboardPatchesSet
                             .commit()) {
                         throw new IllegalStateException("Unable to save text expander");
                     }
-                });
+                },
+                new GboardPatchesSettingsContract.PreviewSpec(
+                        text(R.string.gboard_patches_text_expander_strip_accents_title), "",
+                        new GboardPatchesSettingsContract.PreviewImage(
+                                "settings-previews/textexpander/remove_accents.png", "")));
         var wrapSelection = new GboardPatchesSettingsContract.ToggleRow(
                 text(R.string.gboard_patches_text_expander_wrap_selection_title),
                 text(R.string.gboard_patches_text_expander_wrap_selection_summary), writable,
@@ -114,7 +129,11 @@ public final class GboardTextExpanderSettingsFeature implements GboardPatchesSet
                             .commit()) {
                         throw new IllegalStateException("Unable to save text expander");
                     }
-                });
+                },
+                new GboardPatchesSettingsContract.PreviewSpec(
+                        text(R.string.gboard_patches_text_expander_wrap_selection_title), "",
+                        new GboardPatchesSettingsContract.PreviewImage(
+                                "settings-previews/textexpander/wrap_selection.png", "")));
 
         Map<String, String> shortcuts = GboardTextExpanderSettings.shortcuts(preferences);
         Map<String, String> appLabels = GboardTextExpanderSettings.recentApps(preferences);

@@ -51,7 +51,14 @@ public final class GboardSuggestionSlotsSettingsFeature
                             .commit()) {
                         throw new IllegalStateException("Unable to save suggestion slots");
                     }
-                })
+                },
+                new GboardPatchesSettingsContract.PreviewSpec(
+                        text(R.string.gboard_patches_suggestion_slots_five_title), "",
+                        GboardPatchesSettingsContract.PreviewLayout.STACKED,
+                        new GboardPatchesSettingsContract.PreviewImage(
+                                "settings-previews/suggestionslots/three_words.png", ""),
+                        new GboardPatchesSettingsContract.PreviewImage(
+                                "settings-previews/suggestionslots/five_words.png", "")))
                 .setMasterToggle(true);
         return new GboardPatchesSettingsContract.Screen(
                 getEntryTitle(), text(R.string.gboard_patches_header_badge), getEntryTitle(),

@@ -117,7 +117,12 @@ public final class GboardCustomStickersSettingsFeature
                                         .commit()) {
                                     throw new IllegalStateException("Unable to save stickers");
                                 }
-                            }))));
+                            },
+                            new GboardPatchesSettingsContract.PreviewSpec(
+                                    ui.text(R.string.gboard_patches_custom_stickers_suggestions_title,
+                                            "Suggest stickers while typing"), "",
+                                    new GboardPatchesSettingsContract.PreviewImage(
+                                            "settings-previews/customstickers/typing_suggestion.png", ""))))));
             return new GboardPatchesSettingsContract.Screen(
                     ui.entryTitle, ui.headerBadge, ui.entryTitle, entrySummary,
                     Collections.emptyList(), sections,
