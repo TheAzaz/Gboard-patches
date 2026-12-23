@@ -1,7 +1,7 @@
 <h1 align="center">Gboard Patches</h1>
 
 <p align="center">
-  Morphe patches for Gboard, based on <a href="https://github.com/jasonwu1994/Gboard-patches">jasonwu1994/Gboard-patches</a> with extra features.
+  Everything in <a href="https://github.com/jasonwu1994/Gboard-patches">jasonwu1994/Gboard-patches</a>, plus custom stickers, a text expander, and per-app keyboard settings.
 </p>
 
 <p align="center">
@@ -14,13 +14,31 @@
   <a href="https://ko-fi.com/havaem"><img height="40" alt="Buy me a coffee on Ko-fi" src="https://storage.ko-fi.com/cdn/kofi5.png?v=3"></a>
 </p>
 
-## Overview
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#whats-added-in-this-fork">Features</a> ·
+  <a href="https://github.com/havaem/Gboard-patches/issues">Report a bug or request a feature</a>
+</p>
 
-A fork of [jasonwu1994/Gboard-patches](https://github.com/jasonwu1994/Gboard-patches). Every upstream patch is here and I keep merging upstream, plus a few things I wanted for myself. Those are listed below; the upstream list is folded at the bottom.
+## Why this fork
+
+All patches from the original project are included, and its updates are merged regularly. On top of that:
+
+| | Original | This fork |
+|---|:---:|:---:|
+| Sticker packs from your own images and GIFs | – | ✅ |
+| Shortcuts that expand when you press Space | – | ✅ |
+| Wrap selected text in brackets or quotes | – | ✅ |
+| Remember the keyboard language for each app | – | ✅ |
+| Turn off suggestions and autocorrect in chosen apps | – | ✅ |
+| Incognito turns on by itself in chosen apps | – | ✅ |
+| Search the clipboard | – | ✅ |
+| 5 suggestions instead of 3 | – | ✅ |
+| Swipe Space to switch language | – | ✅ |
+| Autocorrect on/off button in the toolbar | – | ✅ |
+| Vietnamese tone placement and accent removal | – | ✅ |
 
 ## What's added in this fork
-
-Features built in this fork on top of everything upstream ships.
 
 <details>
   <summary><code>Custom Stickers</code></summary>
@@ -39,7 +57,7 @@ Features built in this fork on top of everything upstream ships.
 <details>
   <summary><code>Text Expander</code></summary>
 
-  Type a shortcut such as <code>;addr</code>, press Space, and it expands into the saved text. Shortcuts are managed under <b>Patches → Keyboard tools → Text Expander</b>, never fire in password fields, and are triggered only by the on-screen Space key.
+  Type a shortcut such as <code>;addr</code>, press Space, and it expands into the saved text. Shortcuts are managed under <b>Patches → Keyboard Tools &amp; Shortcuts → Text Expander</b>, never fire in password fields, and are triggered only by the on-screen Space key.
 
   Text can include <code>{date}</code>, <code>{time}</code>, <code>{clipboard}</code>, and <code>{cursor}</code> for the final cursor position. Dates and times can be shifted and formatted, for example <code>{date+7d}</code>, <code>{date-1m}</code>, <code>{time:HH:mm}</code>, or <code>{date+1d:EEEE dd/MM}</code> (units <code>d</code>, <code>w</code>, <code>m</code>, <code>y</code>, <code>h</code>, <code>min</code>).
 
@@ -73,7 +91,7 @@ Features built in this fork on top of everything upstream ships.
 <details>
   <summary><code>Suggestion Strip Slots</code></summary>
 
-  Lets the suggestion strip above the keys show 5 words instead of Gboard's 3. It stays at 3 until you pick 5 under <b>Patches → Keyboard Tools &amp; Shortcuts → Suggestion Strip Slots</b>. The best match stays in the middle. A new count shows after the keyboard reloads, for example after switching apps.
+  Lets the suggestion strip above the keys show 5 words instead of Gboard's 3. Off by default: turn on <b>Show 5 words</b> under <b>Patches → Keyboard Tools &amp; Shortcuts → Suggestion Strip Slots</b>. It applies after the keyboard reloads.
 </details>
 
 <details>
@@ -518,10 +536,15 @@ Adjusts the seven bottom-row slot sizes on the Zhuyin keyboard, including <code>
 
 ## Install
 
-Add this repository as a Morphe source:
+You need [Morphe](https://morphe.software) and the Gboard **18.8.3** APK for **arm64-v8a**. Other versions are not supported.
 
-- [Open in Morphe](https://morphe.software/add-source?github=havaem/Gboard-patches)
-- Or manually add `https://github.com/havaem/Gboard-patches`
+1. [Add this source to Morphe](https://morphe.software/add-source?github=havaem/Gboard-patches), or add `https://github.com/havaem/Gboard-patches` manually.
+2. Select Gboard 18.8.3 and patch it.
+3. Install the patched app, then enable it as a keyboard in Android settings.
+
+It installs next to the official Gboard under the name **GboardHavaem**.
+
+**Coming from the original project?** Both use the same default package name, so they can't be installed side by side unless you change it in **Package Rename**. Save your settings with **Backup & Restore** before switching.
 
 ## Build
 
