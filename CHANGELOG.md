@@ -1,3 +1,9 @@
+## [5.0.5-dev.1](https://github.com/havaem/Gboard-patches/compare/v5.0.4...v5.0.5-dev.1) (2026-12-23)
+
+### ✨ New Features
+
+* **Gboard:** same patches as 5.0.4, for the pre-release channel. A **Preview** button shows what these settings do before you turn them on: sticker suggestions while typing (**Custom Stickers**), **Text Expander**, **Suggestion Strip Slots**, **Swipe Space to Switch Language** and the clipboard **Search** button.
+
 ## [5.0.4](https://github.com/havaem/Gboard-patches/compare/v5.0.3...v5.0.4) (2026-12-23)
 
 ### ✨ New Features
