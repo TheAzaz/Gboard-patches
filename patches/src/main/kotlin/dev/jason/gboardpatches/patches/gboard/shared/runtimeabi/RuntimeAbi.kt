@@ -148,6 +148,7 @@ internal enum class RuntimeCallId(internal val encodedAbi: String) {
     TYPING_SUGGESTIONS_RUNTIME_ON_SELECTION_UPDATED("Ldev/jason/gboardpatches/extension/typingsuggestions/GboardTypingSuggestionsRuntime;->onSelectionUpdated(Ljava/lang/Object;)V"),
     TYPING_SUGGESTIONS_RUNTIME_ON_WINDOW_HIDDEN("Ldev/jason/gboardpatches/extension/typingsuggestions/GboardTypingSuggestionsRuntime;->onWindowHidden(Ljava/lang/Object;)V"),
     APP_SUGGESTIONS_RUNTIME_FILTER("Ldev/jason/gboardpatches/extension/appsuggestions/GboardAppSuggestionsRuntime;->filter(Landroid/view/inputmethod/EditorInfo;Z)Z"),
+    APP_CORRECTION_RUNTIME_IS_OFF("Ldev/jason/gboardpatches/extension/appcorrection/GboardAppCorrectionRuntime;->isOff(Landroid/view/inputmethod/EditorInfo;)Z"),
     SUGGESTION_SLOTS_RUNTIME_COUNT("Ldev/jason/gboardpatches/extension/suggestionslots/GboardSuggestionSlotsRuntime;->count(Landroid/content/Context;I)I"),
     SPACE_SWIPE_LANGUAGE_RUNTIME_ON_INPUT("Ldev/jason/gboardpatches/extension/spaceswipe/GboardSpaceSwipeLanguageRuntime;->onInput(Ljava/lang/Object;Ljava/lang/Object;)Z"),
     VIETNAMESE_TONE_RUNTIME_WRAP("Ldev/jason/gboardpatches/extension/vietnamesetone/GboardVietnameseToneRuntime;->wrap(Landroid/view/inputmethod/InputConnection;)Landroid/view/inputmethod/InputConnection;"),

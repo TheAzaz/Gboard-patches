@@ -108,6 +108,12 @@
 </details>
 
 <details>
+  <summary><code>Per-App Correction Off</code></summary>
+
+  Turns off autocorrect only in the apps you choose. Suggestions stay on the strip.
+</details>
+
+<details>
   <summary><code>Suggestion Strip Slots</code></summary>
 
   Lets the suggestion strip above the keys show 5 words instead of Gboard's 3. Off by default: turn on <b>Show 5 words</b> under <b>Patches → Keyboard Tools &amp; Shortcuts → Suggestion Strip Slots</b>. It applies after the keyboard reloads.
@@ -351,6 +357,13 @@ Remembers the keyboard language you last used in each app and switches back to i
   <summary><code>Per-App Suggestions Off</code></summary>
 
 Turns off suggestions and autocorrect in the apps you pick, and leaves every other app alone.
+
+</details>
+
+<details>
+  <summary><code>Per-App Correction Off</code></summary>
+
+Turns off autocorrect in the apps you pick and keeps suggestions.
 
 </details>
 

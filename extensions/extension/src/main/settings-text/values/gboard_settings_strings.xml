@@ -1458,6 +1458,9 @@
     <string name="gboard_patches_app_suggestions_summary">Turns off the suggestion strip and autocorrect in the apps you pick.</string>
     <string name="gboard_patches_app_suggestions_apps_title">Apps without suggestions</string>
     <string name="gboard_patches_app_suggestions_apps_off">None</string>
+    <string name="gboard_patches_app_correction_title">Per-App Correction Off</string>
+    <string name="gboard_patches_app_correction_summary">Turns off autocorrect in the apps you pick. Suggestions stay.</string>
+    <string name="gboard_patches_app_correction_apps_title">Apps without autocorrect</string>
     <string name="gboard_patches_suggestion_slots_title">Suggestion Strip Slots</string>
     <string name="gboard_patches_suggestion_slots_summary">Show up to 5 words above the keys instead of 3.</string>
     <string name="gboard_patches_suggestion_slots_five_title">Show 5 words</string>

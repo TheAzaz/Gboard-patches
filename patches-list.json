@@ -438,6 +438,18 @@
       "options": []
     },
     {
+      "name": "Per-App Correction Off",
+      "description": "在選定的應用程式中關閉自動更正，保留建議列。\nTurns off autocorrect in the apps you pick and keeps suggestions.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
       "name": "Per-App Suggestions Off",
       "description": "在選定的應用程式中關閉建議列與自動更正。\nTurns off suggestions and autocorrect in the apps you pick.",
       "use": true,

@@ -663,6 +663,7 @@ class GboardPortProductCatalogContractTest {
             "advanced_voice_typing" to "version-sensitive",
             "ai_writing_tools" to "version-sensitive",
             "app_language" to "version-sensitive",
+            "app_correction" to "version-sensitive",
             "app_suggestions" to "version-sensitive",
             "space_swipe_language" to "version-sensitive",
             "suggestion_slots" to "version-sensitive",

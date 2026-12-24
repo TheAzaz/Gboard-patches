@@ -1458,6 +1458,9 @@
     <string name="gboard_patches_app_suggestions_summary">在你選擇的應用程式中關閉建議列與自動更正。</string>
     <string name="gboard_patches_app_suggestions_apps_title">不顯示建議的應用程式</string>
     <string name="gboard_patches_app_suggestions_apps_off">尚未選擇</string>
+    <string name="gboard_patches_app_correction_title">依應用程式關閉自動更正</string>
+    <string name="gboard_patches_app_correction_summary">在你選擇的應用程式中關閉自動更正，建議仍會顯示。</string>
+    <string name="gboard_patches_app_correction_apps_title">不自動更正的應用程式</string>
     <string name="gboard_patches_suggestion_slots_title">建議列字數</string>
     <string name="gboard_patches_suggestion_slots_summary">鍵盤上方最多顯示 5 個字詞，而不是 3 個。</string>
     <string name="gboard_patches_suggestion_slots_five_title">顯示 5 個字詞</string>

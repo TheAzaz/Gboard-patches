@@ -93,6 +93,8 @@ import dev.jason.gboardpatches.patches.gboard.features.textexpander.gboardTextEx
 import dev.jason.gboardpatches.patches.gboard.features.typingsuggestions.gboardTypingSuggestionsLifecyclePatch
 import dev.jason.gboardpatches.patches.gboard.features.vietnamesetone.gboardVietnameseToneBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.applanguage.gboardAppLanguageFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.appcorrection.gboardAppCorrectionBytecodePatch
+import dev.jason.gboardpatches.patches.gboard.features.appcorrection.gboardAppCorrectionFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.appsuggestions.gboardAppSuggestionsBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.appsuggestions.gboardAppSuggestionsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.spaceswipe.gboardSpaceSwipeLanguageBytecodePatch
@@ -450,6 +452,23 @@ val gboardAppSuggestionsPatch = gboardPublicResourcePatch(
         gboardPatchesSettingsPatch,
         gboardAppSuggestionsFeatureMarkerPatch,
         gboardAppSuggestionsBytecodePatch,
+    )
+}
+
+@Suppress("unused")
+val gboardAppCorrectionPatch = gboardPublicResourcePatch(
+    featureId = "app_correction",
+    name = "Per-App Correction Off",
+    description = "在選定的應用程式中關閉自動更正，保留建議列。\n" +
+        "Turns off autocorrect in the apps you pick and keeps suggestions.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardAppCorrectionFeatureMarkerPatch,
+        gboardAppCorrectionBytecodePatch,
     )
 }
 
@@ -1088,6 +1107,7 @@ object GboardPublishedPatchCatalog {
         gboardVietnameseToneStylePatch,
         gboardAppLanguagePatch,
         gboardAppSuggestionsPatch,
+        gboardAppCorrectionPatch,
         gboardSuggestionSlotsPatch,
         gboardSpaceSwipeLanguagePatch,
         gboardAdvancedVoiceTypingPatch,
