@@ -140,6 +140,7 @@ internal enum class RuntimeCallId(internal val encodedAbi: String) {
     SPLIT_KEYBOARD_RUNTIME_INTERCEPT_SPLIT_ACTION("Ldev/jason/gboardpatches/extension/splitkeyboard/GboardSplitKeyboardRuntime;->interceptSplitAction(Ljava/lang/Object;)Z"),
     SPACEBAR_LOGO_RUNTIME_AFTER_SOFT_KEY_BOUND("Ldev/jason/gboardpatches/extension/spacebarlogo/GboardSpacebarLogoAdapter;->afterSoftKeyBound(Ljava/lang/Object;Ljava/lang/Object;)V"),
     SPACEBAR_LOGO_RUNTIME_BEFORE_SOFT_KEY_BOUND("Ldev/jason/gboardpatches/extension/spacebarlogo/GboardSpacebarLogoAdapter;->beforeSoftKeyBound(Ljava/lang/Object;Ljava/lang/Object;)V"),
+    SHOW_ALL_EMOJI_RUNTIME_ON_RENDERABLE_CHECKED("Ldev/jason/gboardpatches/extension/showallemoji/GboardShowAllEmojiRuntime;->onRenderableChecked(Ljava/lang/String;Z)Z"),
     SHIFT_DELETE_RUNTIME_REMAP_INPUT("Ldev/jason/gboardpatches/extension/shiftdelete/GboardShiftDeleteRuntime;->remapInput(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"),
     SHIFT_DELETE_RUNTIME_ON_TOUCH_EVENT("Ldev/jason/gboardpatches/extension/shiftdelete/GboardShiftDeleteRuntime;->onTouchEvent(Landroid/view/MotionEvent;)V"),
     TEXT_EXPANDER_RUNTIME_ON_INPUT("Ldev/jason/gboardpatches/extension/textexpander/GboardTextExpanderRuntime;->onInput(Ljava/lang/Object;Ljava/lang/Object;)Z"),

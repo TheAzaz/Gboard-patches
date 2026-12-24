@@ -100,6 +100,8 @@ import dev.jason.gboardpatches.patches.gboard.features.spaceswipe.gboardSpaceSwi
 import dev.jason.gboardpatches.patches.gboard.features.suggestionslots.gboardSuggestionSlotsBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.suggestionslots.gboardSuggestionSlotsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.vietnamesetone.gboardVietnameseToneFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.showallemoji.gboardShowAllEmojiBytecodePatch
+import dev.jason.gboardpatches.patches.gboard.features.showallemoji.gboardShowAllEmojiFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.swipedismiss.gboardSwipeDismissBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.swipedismiss.gboardSwipeDismissFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.toprowswipe.gboardTopRowPanelLifecyclePatch
@@ -143,6 +145,23 @@ val gboardEmojiKitchenBrowsePatch = gboardPublicResourcePatch(
         gboardPatchesExtensionCarrierPatch,
         gboardEmojiKitchenBrowseFeatureMarkerPatch,
         gboardEmojiKitchenBrowseFlagValuePatch,
+    )
+}
+
+@Suppress("unused")
+val gboardShowAllEmojiPatch = gboardPublicResourcePatch(
+    featureId = "show_all_emoji",
+    name = "Show All Emoji",
+    description = "在表情符號面板中保留系統字型無法顯示的表情符號，通常顯示為方框。\n" +
+        "Keep emoji that the system font can't draw in the emoji panel. They usually appear as empty boxes.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardShowAllEmojiFeatureMarkerPatch,
+        gboardShowAllEmojiBytecodePatch,
     )
 }
 
@@ -1098,6 +1117,7 @@ object GboardPublishedPatchCatalog {
         gboardInlineSuggestionsFlagPatch,
         gboardKeyShapeSelectionFlagPatch,
         gboardEmojiKitchenBrowsePatch,
+        gboardShowAllEmojiPatch,
         gboardAiWritingToolsPatch,
         gboardLanguageModelVersionsPatch,
         gboardKeypressHapticsPatch,
