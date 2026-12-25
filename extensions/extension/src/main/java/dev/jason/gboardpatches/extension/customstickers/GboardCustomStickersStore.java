@@ -679,6 +679,48 @@ public final class GboardCustomStickersStore {
         }
     }
 
+    /** An image to import with its typing tags. */
+    static final class TaggedImage {
+        final byte[] bytes;
+        final String tags;
+
+        TaggedImage(byte[] bytes, String tags) {
+            this.bytes = bytes;
+            this.tags = tags;
+        }
+    }
+
+    /** Adds the images as one new pack, in list order; unreadable images are skipped. */
+    static synchronized Pack importImages(Context context, String name, List<TaggedImage> images)
+            throws IOException {
+        Incoming incoming = new Incoming();
+        Map<String, String> tags = new LinkedHashMap<>();
+        try {
+            for (TaggedImage image : images) {
+                Encoded encoded;
+                try {
+                    encoded = keptOrEncoded(image.bytes);
+                } catch (IOException notAnImage) {
+                    continue;
+                }
+                String file = newId() + "." + encoded.extension;
+                incoming.images.add(file);
+                write(context, incoming, file, encoded.bytes);
+                if (!image.tags.isEmpty()) tags.put(file, image.tags);
+            }
+            if (incoming.images.isEmpty()) throw new IOException("No readable stickers");
+            Pack pack = new Pack(incoming.packId, cleanName(name),
+                    new ArrayList<>(incoming.images), null, Collections.emptyMap(), Edits.NONE, tags);
+            List<Pack> packs = new ArrayList<>(load(context));
+            packs.add(pack);
+            save(context, packs);
+            return pack;
+        } catch (IOException | RuntimeException failure) {
+            deleteRecursively(packDirectory(context, incoming.packId));
+            throw failure;
+        }
+    }
+
     private static void write(Context context, Incoming pack, String file, byte[] bytes)
             throws IOException {
         File directory = packDirectory(context, pack.packId);

@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-24T10:04:50",
-  "description": "### ✨ New Features\n\n* **Gboard:** add **Per-App Correction Off**. Turns off autocorrect in the apps you pick and keeps suggestions. No app is picked at first.\n* **Gboard:** add **Show All Emoji**. Gboard hides emoji that your system font can't draw; turn this on to keep them in the emoji panel. Its settings page downloads emoji images from Google Noto Emoji.",
-  "download_url": "https://github.com/havaem/Gboard-patches/releases/download/v5.0.5-dev.2/patches-5.0.5-dev.2.mpp",
+  "created_at": "2026-12-25T06:00:00",
+  "description": "### Custom Stickers additions in this fork\n\n* **Import from Telegram:** paste a t.me/addstickers link. Keeps the pack's order and tags each sticker with its emoji. Needs your own free bot token from @BotFather, kept on the phone.\n* **Sticker size in each app:** one slider per app. Discord starts at 160 px, the size of its own stickers.\n* **Emoji size:** a switch that sends custom stickers as tiny pictures.\n* **Edit stickers tile:** the last tile of each custom pack opens the sticker settings. It appears after the first custom sticker you send.\n* **Hide Google's sticker packs.**\n* Custom stickers lose the light card behind them in the Stickers tab.",
+  "download_url": "https://github.com/TheAzaz/gboard-patches/releases/download/v5.0.5-dev.2.stickers.1/patches-5.0.5-dev.2.stickers.1.mpp",
   "signature_download_url": "",
-  "version": "5.0.5-dev.2"
+  "version": "5.0.5-dev.2.stickers.1"
 }

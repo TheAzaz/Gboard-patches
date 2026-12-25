@@ -741,6 +741,7 @@
       ],
       "migration_scope": "version-sensitive",
       "consumer_files": [
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/customstickers/GboardCustomStickersAppSizePatch.kt",
         "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/customstickers/GboardCustomStickersFeatureMarkerPatch.kt",
         "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/customstickers/GboardCustomStickersPackListPatch.kt",
         "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/typingsuggestions/GboardTypingSuggestionsLifecyclePatch.kt",
@@ -754,6 +755,7 @@
           "order": 1980,
           "required_bindings": [],
           "runtime_calls": [
+            "CUSTOM_STICKERS_APP_SIZE_COMMIT_CONTENT",
             "CUSTOM_STICKERS_RUNTIME_APPEND_CUSTOM_PACKS",
             "TYPING_SUGGESTIONS_RUNTIME_ON_INPUT_VIEW_STARTED",
             "TYPING_SUGGESTIONS_RUNTIME_ON_SELECTION_UPDATED",

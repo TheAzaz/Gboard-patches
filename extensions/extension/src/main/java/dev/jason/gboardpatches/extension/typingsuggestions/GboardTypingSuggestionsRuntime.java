@@ -28,7 +28,9 @@ import java.util.concurrent.Executors;
 
 import dev.jason.gboardpatches.extension.R;
 import dev.jason.gboardpatches.extension.applanguage.GboardAppLanguageRuntime;
+import dev.jason.gboardpatches.extension.customstickers.GboardCustomStickersAppSize;
 import dev.jason.gboardpatches.extension.customstickers.GboardCustomStickersSuggestions;
+import dev.jason.gboardpatches.extension.customstickers.GboardCustomStickersTileCleaner;
 import dev.jason.gboardpatches.extension.settings.GboardPatchesFeatureAvailability;
 import dev.jason.gboardpatches.extension.settings.GboardPatchesSettings;
 import dev.jason.gboardpatches.extension.settings.GboardSettingsText;
@@ -71,9 +73,11 @@ public final class GboardTypingSuggestionsRuntime {
             dismissedSelection = null;
             if (!(receiver instanceof InputMethodService ime)) return;
             GboardAppLanguageRuntime.onInputViewStarted(ime);
+            GboardCustomStickersAppSize.noteKeyboard(ime);
             try {
                 resolveFeatures(ime);
                 if (Boolean.TRUE.equals(expanderPatched)) GboardTextExpanderRuntime.noteApp(ime);
+                if (Boolean.TRUE.equals(stickersPatched)) GboardCustomStickersTileCleaner.watch(ime);
             } catch (Throwable failure) {
                 Log.w(TAG, "Failed to note the app being typed in", failure);
             }

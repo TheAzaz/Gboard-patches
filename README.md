@@ -1,3 +1,5 @@
+> Personal fork of [havaem/Gboard-patches](https://github.com/havaem/Gboard-patches) (GPL-3.0) with extra Custom Stickers features: Telegram import, a sticker size per app, emoji size, an edit tile in the keyboard, and hiding Google's packs. Add this source in Morphe: `https://github.com/TheAzaz/gboard-patches`. Please report problems with those features here, not upstream.
+
 <h1 align="center">Gboard Patches</h1>
 
 <p align="center">
