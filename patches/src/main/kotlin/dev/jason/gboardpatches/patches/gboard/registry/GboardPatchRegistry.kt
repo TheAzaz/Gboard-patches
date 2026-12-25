@@ -38,6 +38,7 @@ import dev.jason.gboardpatches.patches.gboard.features.developeroptions.gboardDe
 import dev.jason.gboardpatches.patches.gboard.features.cursortrackpad.gboardCursorTrackpadFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.cursortrackpad.gboardCursorTrackpadFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.customstickers.gboardCustomStickersFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.customstickers.gboardCustomStickersAppSizePatch
 import dev.jason.gboardpatches.patches.gboard.features.customstickers.gboardCustomStickersPackListPatch
 import dev.jason.gboardpatches.patches.gboard.features.customtheme.gboardCustomThemeAssetsPatch
 import dev.jason.gboardpatches.patches.gboard.features.customtheme.gboardCustomThemeFeatureMarkerPatch
@@ -93,6 +94,8 @@ import dev.jason.gboardpatches.patches.gboard.features.textexpander.gboardTextEx
 import dev.jason.gboardpatches.patches.gboard.features.typingsuggestions.gboardTypingSuggestionsLifecyclePatch
 import dev.jason.gboardpatches.patches.gboard.features.vietnamesetone.gboardVietnameseToneBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.applanguage.gboardAppLanguageFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.appcorrection.gboardAppCorrectionBytecodePatch
+import dev.jason.gboardpatches.patches.gboard.features.appcorrection.gboardAppCorrectionFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.appsuggestions.gboardAppSuggestionsBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.appsuggestions.gboardAppSuggestionsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.spaceswipe.gboardSpaceSwipeLanguageBytecodePatch
@@ -100,6 +103,8 @@ import dev.jason.gboardpatches.patches.gboard.features.spaceswipe.gboardSpaceSwi
 import dev.jason.gboardpatches.patches.gboard.features.suggestionslots.gboardSuggestionSlotsBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.suggestionslots.gboardSuggestionSlotsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.vietnamesetone.gboardVietnameseToneFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.showallemoji.gboardShowAllEmojiBytecodePatch
+import dev.jason.gboardpatches.patches.gboard.features.showallemoji.gboardShowAllEmojiFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.swipedismiss.gboardSwipeDismissBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.swipedismiss.gboardSwipeDismissFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.toprowswipe.gboardTopRowPanelLifecyclePatch
@@ -143,6 +148,23 @@ val gboardEmojiKitchenBrowsePatch = gboardPublicResourcePatch(
         gboardPatchesExtensionCarrierPatch,
         gboardEmojiKitchenBrowseFeatureMarkerPatch,
         gboardEmojiKitchenBrowseFlagValuePatch,
+    )
+}
+
+@Suppress("unused")
+val gboardShowAllEmojiPatch = gboardPublicResourcePatch(
+    featureId = "show_all_emoji",
+    name = "Show All Emoji",
+    description = "在表情符號面板中保留系統字型無法顯示的表情符號，通常顯示為方框。\n" +
+        "Keep emoji that the system font can't draw in the emoji panel. They usually appear as empty boxes.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardShowAllEmojiFeatureMarkerPatch,
+        gboardShowAllEmojiBytecodePatch,
     )
 }
 
@@ -431,6 +453,23 @@ val gboardAppSuggestionsPatch = gboardPublicResourcePatch(
         gboardPatchesSettingsPatch,
         gboardAppSuggestionsFeatureMarkerPatch,
         gboardAppSuggestionsBytecodePatch,
+    )
+}
+
+@Suppress("unused")
+val gboardAppCorrectionPatch = gboardPublicResourcePatch(
+    featureId = "app_correction",
+    name = "Per-App Correction Off",
+    description = "在選定的應用程式中關閉自動更正，保留建議列。\n" +
+        "Turns off autocorrect in the apps you pick and keeps suggestions.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardAppCorrectionFeatureMarkerPatch,
+        gboardAppCorrectionBytecodePatch,
     )
 }
 
@@ -747,6 +786,7 @@ val gboardCustomStickersPatch = gboardPublicResourcePatch(
         gboardPatchesSettingsPatch,
         gboardCustomStickersFeatureMarkerPatch,
         gboardCustomStickersPackListPatch,
+        gboardCustomStickersAppSizePatch,
         gboardTypingSuggestionsLifecyclePatch,
     )
 }
@@ -1069,6 +1109,7 @@ object GboardPublishedPatchCatalog {
         gboardVietnameseToneStylePatch,
         gboardAppLanguagePatch,
         gboardAppSuggestionsPatch,
+        gboardAppCorrectionPatch,
         gboardSuggestionSlotsPatch,
         gboardSpaceSwipeLanguagePatch,
         gboardAdvancedVoiceTypingPatch,
@@ -1098,6 +1139,7 @@ object GboardPublishedPatchCatalog {
         gboardInlineSuggestionsFlagPatch,
         gboardKeyShapeSelectionFlagPatch,
         gboardEmojiKitchenBrowsePatch,
+        gboardShowAllEmojiPatch,
         gboardAiWritingToolsPatch,
         gboardLanguageModelVersionsPatch,
         gboardKeypressHapticsPatch,

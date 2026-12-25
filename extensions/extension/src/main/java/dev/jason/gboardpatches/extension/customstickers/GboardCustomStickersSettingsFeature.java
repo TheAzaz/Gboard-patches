@@ -4,12 +4,16 @@ import static dev.jason.gboardpatches.extension.customstickers.GboardCustomStick
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 import dev.jason.gboardpatches.extension.R;
 import dev.jason.gboardpatches.extension.settings.GboardPatchesFeatureAvailability;
@@ -26,6 +30,8 @@ public final class GboardCustomStickersSettingsFeature
 
     private final GboardCustomStickersUi ui;
     private final String entrySummary;
+    // Progress text while a Telegram set downloads; null when idle.
+    private volatile String busy;
 
     public GboardCustomStickersSettingsFeature(Context context) {
         ui = new GboardCustomStickersUi(context);
@@ -86,6 +92,23 @@ public final class GboardCustomStickersSettingsFeature
                     ui.text(R.string.gboard_patches_custom_stickers_import_pack, "Import pack"),
                     ui.text(R.string.gboard_patches_custom_stickers_import_pack_summary, ""), true,
                     () -> runSafely("import sticker pack", () -> importPack(host, hostContext))));
+            boolean hasToken = !GboardCustomStickersTelegram.token(hostContext).isEmpty();
+            packRows.add(new GboardPatchesSettingsContract.ActionRow(
+                    ui.text(R.string.gboard_patches_custom_stickers_telegram_import,
+                            "Import from Telegram"),
+                    ui.text(R.string.gboard_patches_custom_stickers_telegram_import_summary, ""),
+                    busy == null, () -> runSafely("import Telegram stickers", () -> {
+                        if (hasToken) askTelegramLink(host, hostContext);
+                        else askTelegramToken(host, hostContext, true);
+                    })));
+            if (hasToken) {
+                packRows.add(new GboardPatchesSettingsContract.ActionRow(
+                        ui.text(R.string.gboard_patches_custom_stickers_telegram_token,
+                                "Telegram bot token"),
+                        ui.text(R.string.gboard_patches_custom_stickers_telegram_token_summary, ""),
+                        busy == null, () -> runSafely("change Telegram token",
+                                () -> askTelegramToken(host, hostContext, false))));
+            }
             if (!packs.isEmpty()) {
                 packRows.add(new GboardPatchesSettingsContract.ActionRow(
                         ui.text(R.string.gboard_patches_custom_stickers_export_all,
@@ -123,9 +146,23 @@ public final class GboardCustomStickersSettingsFeature
                                             "Suggest stickers while typing"), "",
                                     new GboardPatchesSettingsContract.PreviewImage(
                                             "settings-previews/customstickers/typing_suggestion.png", ""))))));
+            if (preferences != null) {
+                packRows.add(new GboardPatchesSettingsContract.ToggleRow(
+                        ui.text(R.string.gboard_patches_custom_stickers_hide_stock,
+                                "Hide Google's sticker packs"),
+                        ui.text(R.string.gboard_patches_custom_stickers_hide_stock_summary, ""),
+                        !packs.isEmpty(),
+                        GboardCustomStickersRuntime.hidesStockPacks(preferences), value -> {
+                            if (!GboardCustomStickersRuntime.saveHidesStockPacks(
+                                    preferences, value)) {
+                                throw new IllegalStateException("Unable to save stickers");
+                            }
+                        }));
+                sections.add(sizeSection(hostContext, preferences));
+            }
             return new GboardPatchesSettingsContract.Screen(
                     ui.entryTitle, ui.headerBadge, ui.entryTitle, entrySummary,
-                    Collections.emptyList(), sections,
+                    ui.progressBlocks(busy), sections,
                     GboardPatchesSettingsContract.RefreshPolicy.none(),
                     GboardPatchesSettingsContract.PanelStyle.FLAT,
                     new GboardPatchesSettingsContract.CommandRow(
@@ -137,6 +174,53 @@ public final class GboardCustomStickersSettingsFeature
         } catch (Throwable throwable) {
             Log.w(TAG, "Failed to render custom stickers settings", throwable);
             return ui.errorScreen();
+        }
+    }
+
+    /** One slider per app; apps appear after the first custom sticker sent to them. */
+    private GboardPatchesSettingsContract.Section sizeSection(Context hostContext,
+            SharedPreferences preferences) {
+        List<GboardPatchesSettingsContract.Row> rows = new ArrayList<>();
+        boolean emoji = GboardCustomStickersAppSize.emojiSize(preferences);
+        rows.add(new GboardPatchesSettingsContract.ToggleRow(
+                ui.text(R.string.gboard_patches_custom_stickers_emoji_size, "Emoji size"),
+                ui.text(R.string.gboard_patches_custom_stickers_emoji_size_summary, ""),
+                true, emoji, value -> {
+                    if (!GboardCustomStickersAppSize.saveEmojiSize(preferences, value)) {
+                        throw new IllegalStateException("Unable to save sticker size");
+                    }
+                }));
+        for (Map.Entry<String, Integer> app
+                : GboardCustomStickersAppSize.sizes(preferences).entrySet()) {
+            String packageName = app.getKey();
+            rows.add(new GboardPatchesSettingsContract.SliderRow(
+                    appLabel(hostContext, packageName), "",
+                    GboardCustomStickersAppSize.MIN_SIZE, GboardCustomStickersAppSize.FULL_SIZE,
+                    GboardCustomStickersAppSize.STEP, app.getValue(), !emoji,
+                    value -> value >= GboardCustomStickersAppSize.FULL_SIZE
+                            ? ui.text(R.string.gboard_patches_custom_stickers_size_full, "Full size")
+                            : value + " px",
+                    value -> {
+                        if (!GboardCustomStickersAppSize.save(preferences, packageName, value)) {
+                            throw new IllegalStateException("Unable to save sticker size");
+                        }
+                    }));
+        }
+        return new GboardPatchesSettingsContract.Section(
+                ui.text(R.string.gboard_patches_custom_stickers_section_size,
+                        "Sticker size in each app"),
+                ui.text(R.string.gboard_patches_custom_stickers_size_hint, ""),
+                GboardPatchesSettingsContract.SectionStyle.DEFAULT, rows);
+    }
+
+    private static String appLabel(Context context, String packageName) {
+        if (GboardCustomStickersAppSize.DISCORD.equals(packageName)) return "Discord";
+        try {
+            PackageManager packages = context.getPackageManager();
+            return String.valueOf(packages.getApplicationLabel(
+                    packages.getApplicationInfo(packageName, 0)));
+        } catch (PackageManager.NameNotFoundException unknown) {
+            return packageName;
         }
     }
 
@@ -205,6 +289,104 @@ public final class GboardCustomStickersSettingsFeature
                     GboardPatchesSettingsContract.showMessage(host, message);
                     GboardPatchesSettingsContract.refresh(host);
                 });
+    }
+
+    /** An empty value forgets the token. The saved token is never shown again. */
+    private void askTelegramToken(GboardPatchesSettingsContract.FeatureHost host,
+            Context hostContext, boolean thenLink) {
+        GboardPatchesSettingsContract.showTextInputDialog(host,
+                ui.text(R.string.gboard_patches_custom_stickers_telegram_token,
+                        "Telegram bot token"),
+                ui.text(R.string.gboard_patches_custom_stickers_telegram_token_hint,
+                        "Token from @BotFather"), "",
+                token -> {
+                    if (!token.trim().isEmpty() && !GboardCustomStickersTelegram.isToken(token)) {
+                        throw new IllegalArgumentException(ui.text(
+                                R.string.gboard_patches_custom_stickers_telegram_bad_token,
+                                "Telegram did not accept this bot token."));
+                    }
+                    if (!GboardCustomStickersTelegram.saveToken(hostContext, token)) {
+                        throw new IllegalStateException("Unable to save the token");
+                    }
+                    if (thenLink && !token.trim().isEmpty()) askTelegramLink(host, hostContext);
+                });
+    }
+
+    private void askTelegramLink(GboardPatchesSettingsContract.FeatureHost host,
+            Context hostContext) {
+        GboardPatchesSettingsContract.showTextInputDialog(host,
+                ui.text(R.string.gboard_patches_custom_stickers_telegram_import,
+                        "Import from Telegram"),
+                "https://t.me/addstickers/…", "",
+                link -> {
+                    String setName = GboardCustomStickersTelegram.setName(link);
+                    if (setName == null) {
+                        throw new IllegalArgumentException(ui.text(
+                                R.string.gboard_patches_custom_stickers_telegram_bad_link,
+                                "Paste a t.me/addstickers link."));
+                    }
+                    importTelegram(host, hostContext, setName);
+                });
+    }
+
+    private void importTelegram(GboardPatchesSettingsContract.FeatureHost host,
+            Context hostContext, String setName) {
+        if (busy != null) return;
+        showTelegramProgress(host, 0);
+        new Thread(() -> {
+            String message;
+            try {
+                GboardCustomStickersTelegram.Result result = GboardCustomStickersTelegram.importSet(
+                        hostContext, GboardCustomStickersTelegram.token(hostContext), setName,
+                        GboardCustomStickersTelegram::request,
+                        done -> showTelegramProgress(host, done));
+                // Gboard's favorites store is touched on the UI thread.
+                new Handler(Looper.getMainLooper()).post(() ->
+                        GboardCustomStickersRuntime.setShownInKeyboard(
+                                hostContext, result.pack.id, true));
+                message = String.format(Locale.ROOT, ui.text(
+                        R.string.gboard_patches_custom_stickers_imported,
+                        "Imported pack %1$s."), result.pack.name);
+                if (result.failed > 0) {
+                    message += " " + String.format(Locale.ROOT, ui.text(
+                            R.string.gboard_patches_custom_stickers_telegram_failed,
+                            "%1$d could not be added."), result.failed);
+                }
+                if (result.stills > 0) {
+                    message += " " + String.format(Locale.ROOT, ui.text(
+                            R.string.gboard_patches_custom_stickers_telegram_stills,
+                            "%1$d animated stickers were saved as still images."), result.stills);
+                }
+            } catch (GboardCustomStickersTelegram.TelegramException failure) {
+                message = telegramProblem(failure.problem);
+            } catch (Throwable failure) {
+                // Only the type: request errors can hold the bot token.
+                Log.w(TAG, "Failed to import Telegram stickers: " + failure.getClass().getName());
+                message = ui.text(R.string.gboard_patches_custom_stickers_save_failed,
+                        "Could not save the change.");
+            }
+            busy = null;
+            GboardPatchesSettingsContract.showMessage(host, message);
+            GboardPatchesSettingsContract.refresh(host);
+        }, "GboardTelegramStickers").start();
+    }
+
+    private void showTelegramProgress(GboardPatchesSettingsContract.FeatureHost host, int done) {
+        busy = String.format(Locale.ROOT, ui.text(
+                R.string.gboard_patches_custom_stickers_adding_progress,
+                "Adding stickers: %1$d done"), done);
+        GboardPatchesSettingsContract.refresh(host);
+    }
+
+    private String telegramProblem(GboardCustomStickersTelegram.Problem problem) {
+        return switch (problem) {
+            case TOKEN -> ui.text(R.string.gboard_patches_custom_stickers_telegram_bad_token,
+                    "Telegram did not accept this bot token.");
+            case NOT_FOUND -> ui.text(R.string.gboard_patches_custom_stickers_telegram_not_found,
+                    "Telegram has no sticker pack with this link.");
+            case NETWORK -> ui.text(R.string.gboard_patches_custom_stickers_telegram_network,
+                    "Could not reach Telegram. Try again.");
+        };
     }
 
     /** The zip is streamed straight into the picked file on a worker thread. */

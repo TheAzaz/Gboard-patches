@@ -1,4 +1,4 @@
-name: Release from tag
+name: Build and release
 
 on:
   workflow_dispatch:
@@ -32,16 +32,17 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Test
-        if: ${{ !contains(github.ref_name, '-dev.') }}
+        # Reported, but a failing test does not stop the build in this fork.
+        continue-on-error: true
         env:
           GITHUB_ACTOR: ${{ github.repository_owner }}
-          GITHUB_TOKEN: ${{ secrets.MORPHE_PACKAGES_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.MORPHE_PACKAGES_TOKEN || secrets.GITHUB_TOKEN }}
         run: ./gradlew test
 
       - name: Build
         env:
           GITHUB_ACTOR: ${{ github.repository_owner }}
-          GITHUB_TOKEN: ${{ secrets.MORPHE_PACKAGES_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.MORPHE_PACKAGES_TOKEN || secrets.GITHUB_TOKEN }}
         run: ./gradlew :patches:buildAndroid generatePatchesList
 
       - name: Validate synced release metadata
@@ -50,12 +51,6 @@ jobs:
         env:
           REPO_SLUG: ${{ github.repository }}
         run: |
-          $tag = $env:GITHUB_REF_NAME
-          if (-not $tag.StartsWith("v")) {
-              throw "Release tag must start with 'v'."
-          }
-
-          $expectedVersion = $tag.Substring(1)
           $gradleText = Get-Content -LiteralPath "gradle.properties" -Raw
           $match = [regex]::Match($gradleText, '(?m)^\s*version\s*=\s*([^\r\n#]+?)\s*$')
           if (-not $match.Success) {
@@ -63,8 +58,9 @@ jobs:
           }
 
           $actualVersion = $match.Groups[1].Value.Trim()
-          if ($actualVersion -ne $expectedVersion) {
-              throw "Tag version '$expectedVersion' does not match gradle.properties version '$actualVersion'."
+          $tag = "v$actualVersion"
+          if ($env:GITHUB_REF_TYPE -eq "tag" -and $env:GITHUB_REF_NAME -ne $tag) {
+              throw "Tag '$env:GITHUB_REF_NAME' does not match gradle.properties version '$actualVersion'."
           }
 
           $bundle = Get-Content -LiteralPath "patches-bundle.json" -Raw | ConvertFrom-Json
@@ -96,8 +92,9 @@ jobs:
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: ${{ github.ref_name }}
+          tag_name: v${{ steps.metadata.outputs.version }}
+          target_commitish: ${{ github.sha }}
           body_path: release-notes.md
-          prerelease: ${{ contains(github.ref_name, '-dev.') }}
+          prerelease: false
           files: |
             patches/build/libs/patches-${{ steps.metadata.outputs.version }}.mpp

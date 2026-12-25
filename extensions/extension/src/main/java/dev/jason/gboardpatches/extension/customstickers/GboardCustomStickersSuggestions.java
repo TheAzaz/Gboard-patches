@@ -14,7 +14,6 @@ import android.view.inputmethod.InputContentInfo;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
-import java.nio.file.StandardCopyOption;
 import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -61,7 +60,7 @@ public final class GboardCustomStickersSuggestions {
     public static List<Match> find(Context context, String word, String[] accepted) {
         try {
             if (accepted == null || accepted.length == 0
-                    || normalize(word).length() < MIN_WORD_LENGTH) {
+                    || tooShort(normalize(word))) {
                 return Collections.emptyList();
             }
             List<GboardCustomStickersStore.Pack> shown = new ArrayList<>();
@@ -83,7 +82,7 @@ public final class GboardCustomStickersSuggestions {
     static List<Match> match(List<GboardCustomStickersStore.Pack> packs, String word) {
         String wanted = normalize(word);
         List<Match> matches = new ArrayList<>();
-        if (wanted.length() < MIN_WORD_LENGTH) return matches;
+        if (tooShort(wanted)) return matches;
         for (GboardCustomStickersStore.Pack pack : packs) {
             for (String sticker : pack.stickers) {
                 for (String tag : pack.tagsOf(sticker).split(",")) {
@@ -96,6 +95,12 @@ public final class GboardCustomStickersSuggestions {
             }
         }
         return matches;
+    }
+
+    /** One letter is too common to suggest on; one symbol, such as the emoji ❤, is not. */
+    private static boolean tooShort(String word) {
+        return word.isEmpty() || (word.length() < MIN_WORD_LENGTH
+                && Character.getType(word.charAt(0)) != Character.OTHER_SYMBOL);
     }
 
     /** Case, accents and đ are ignored, so "cuoi" finds a sticker tagged "Cười". */
@@ -119,16 +124,12 @@ public final class GboardCustomStickersSuggestions {
         String mime = mimeOf(match.fileName);
         if (!accepts(editor.contentMimeTypes, mime)) return false;
         Context context = ime.getApplicationContext();
-        File folder = new File(new File(context.getFilesDir(), SHARE_ROOT), SHARE_FOLDER);
-        if (!folder.isDirectory() && !folder.mkdirs()) throw new IOException("No share folder");
-        File shared = new File(folder, match.fileName);
-        Files.copy(match.file(context).toPath(), shared.toPath(),
-                StandardCopyOption.REPLACE_EXISTING);
-        String authority = context.getPackageManager().getProviderInfo(
-                new ComponentName(context, FILE_PROVIDER), 0).authority;
-        Uri uri = new Uri.Builder().scheme("content").authority(authority)
-                .appendPath("content").appendPath(SHARE_FOLDER).appendPath(match.fileName)
-                .build();
+        byte[] image = Files.readAllBytes(match.file(context).toPath());
+        int size = GboardCustomStickersAppSize.sizeFor(context, editor.packageName);
+        byte[] small = GboardCustomStickersAppSize.scaled(image, size);
+        // The size is in the name, so an app never shows a cached copy of another size.
+        Uri uri = small == null ? share(context, match.fileName, image)
+                : share(context, size + "-" + match.fileName, small);
         InputContentInfo content = new InputContentInfo(uri,
                 new ClipDescription("sticker", new String[] {mime}));
         if (typedWord != null && !typedWord.isEmpty()) {
@@ -140,6 +141,18 @@ public final class GboardCustomStickersSuggestions {
         }
         return input.commitContent(content, InputConnection.INPUT_CONTENT_GRANT_READ_URI_PERMISSION,
                 null);
+    }
+
+    /** Writes the image where Gboard's FileProvider can serve it to the app being typed in. */
+    static Uri share(Context context, String fileName, byte[] image) throws Exception {
+        File folder = new File(new File(context.getFilesDir(), SHARE_ROOT), SHARE_FOLDER);
+        if (!folder.isDirectory() && !folder.mkdirs()) throw new IOException("No share folder");
+        Files.write(new File(folder, fileName).toPath(), image);
+        String authority = context.getPackageManager().getProviderInfo(
+                new ComponentName(context, FILE_PROVIDER), 0).authority;
+        return new Uri.Builder().scheme("content").authority(authority)
+                .appendPath("content").appendPath(SHARE_FOLDER).appendPath(fileName)
+                .build();
     }
 
     static String mimeOf(String fileName) {

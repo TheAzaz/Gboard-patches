@@ -1,10 +1,12 @@
 package dev.jason.gboardpatches.extension.customstickers;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.net.Uri;
 import android.util.Log;
 
 import java.io.File;
+import java.io.IOException;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
@@ -13,10 +15,12 @@ import java.util.Collections;
 import java.util.List;
 
 import dev.jason.gboardpatches.extension.flagsettings.GboardFlagRuntimeContext;
+import dev.jason.gboardpatches.extension.settings.GboardPatchesSettings;
 
 /** Adds the user's packs in front of the packs Gboard parsed from its sticker service. */
 public final class GboardCustomStickersRuntime {
     private static final String TAG = "GboardPatches";
+    private static final String PREF_HIDE_STOCK = "pref_custom_stickers_hide_stock_packs";
     static final String PACK_ID_PREFIX = "gboard_patches_custom_stickers_";
 
     private GboardCustomStickersRuntime() { }
@@ -105,10 +109,24 @@ public final class GboardCustomStickersRuntime {
         }
     }
 
+    static boolean hidesStockPacks(SharedPreferences preferences) {
+        return preferences != null && preferences.getBoolean(PREF_HIDE_STOCK, false);
+    }
+
+    static boolean saveHidesStockPacks(SharedPreferences preferences, boolean hide) {
+        return preferences.edit().putBoolean(PREF_HIDE_STOCK, hide).commit();
+    }
+
     private static Object merge(Context context, List<?> stockPacks,
             List<GboardCustomStickersStore.Pack> packs) throws ReflectiveOperationException {
         StickerTypes types = StickerTypes.resolve(stockPacks.getClass().getClassLoader());
         Object noKeywords = types.copyOf(Collections.emptyList());
+        Uri editTile = null;
+        try {
+            editTile = GboardCustomStickersEditTile.uri(context);
+        } catch (IOException failure) {
+            Log.w(TAG, "Failed to draw the edit tile", failure);
+        }
         List<Object> merged = new ArrayList<>();
         for (GboardCustomStickersStore.Pack pack : packs) {
             List<Object> stickers = new ArrayList<>();
@@ -122,11 +140,17 @@ public final class GboardCustomStickersRuntime {
             }
             // Gboard rejects packs without stickers, so empty packs stay hidden.
             if (cover == null) continue;
+            if (editTile != null) {
+                stickers.add(types.newSticker(pack.id + "/edit", editTile, "Edit stickers",
+                        noKeywords));
+            }
             merged.add(types.newPack(PACK_ID_PREFIX + pack.id, cover, pack.name,
                     types.copyOf(stickers)));
         }
         if (merged.isEmpty()) return stockPacks;
-        merged.addAll(stockPacks);
+        if (!hidesStockPacks(GboardPatchesSettings.preferencesOrNull(context))) {
+            merged.addAll(stockPacks);
+        }
         return types.copyOf(merged);
     }
 
